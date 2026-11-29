@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://localhost:10000/api/todos
+description: ""
+url: http://localhost:10000/api/todos
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Apprendre React et Node.js\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_131d}}"
+order: 2000
