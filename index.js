@@ -11,7 +11,7 @@ const app = express();
 
 const PORT = process.env.PORT||10000
 app.use(cors({
-    origin: "https://todo-frontend-33p8.onrender.com",
+    origin: "https://todo-frontend-8rj5.onrender.com",
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]   
 }));
