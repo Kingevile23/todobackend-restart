@@ -12,9 +12,11 @@ module.exports = mongoose.model("Todo", todoSchema);*/
 const mongoose = require("mongoose");
 
 const todoSchema = new mongoose.Schema({
+
     title: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
 
     completed: {
@@ -28,10 +30,23 @@ const todoSchema = new mongoose.Schema({
         default: "To do"
     },
 
+    priority: {
+        type: String,
+        enum: ["Basse", "Moyenne", "Élevée"],
+        default: "Moyenne"
+    },
+
+    category: {
+        type: String,
+        enum: ["Études", "Travail", "Personnel", "Projets", "Autres"],
+        default: "Autres"
+    },
+
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User"
     }
+
 });
 
 module.exports = mongoose.model("Todo", todoSchema);

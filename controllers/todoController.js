@@ -57,7 +57,7 @@ exports.deleteTodo = async (req, res) => {
 };*/
 
 
-const Todo = require("../models/Todo");
+const Todo = require("../models/todo.js");
 
 // Récupérer les tâches
 exports.getTodos = async (req, res) => {
@@ -72,9 +72,18 @@ exports.getTodos = async (req, res) => {
                 task.status = task.completed ? "Done" : "To do";
             }
 
+            if (!task.priority) {
+                task.priority = "Moyenne";
+            }
+
+            if (!task.category) {
+                task.category = "Autres";
+            }
+
             return task;
         }));
     } catch (error) {
+        console.error(error);
         res.status(500).json({ message: "Erreur serveur" });
     }
 };
@@ -82,20 +91,32 @@ exports.getTodos = async (req, res) => {
 // Ajouter une tâche
 exports.createTodo = async (req, res) => {
     try {
-        const { title } = req.body;
+        const { title, priority, category } = req.body;
+
+        if (!title || !title.trim()) {
+            return res.status(400).json({
+                message: "Le titre est obligatoire."
+            });
+        }
 
         const todo = new Todo({
-            title,
+            title: title.trim(),
             userId: req.userId,
             status: "To do",
-            completed: false
+            completed: false,
+            priority: priority || "Moyenne",
+            category: category || "Autres"
         });
 
         await todo.save();
 
         res.status(201).json(todo);
     } catch (error) {
-        res.status(500).json({ message: "Erreur serveur" });
+        console.error(error);
+        res.status(400).json({
+            message: "Impossible de créer cette tâche.",
+            error: error.message
+        });
     }
 };
 
@@ -103,12 +124,39 @@ exports.createTodo = async (req, res) => {
 exports.updateTodo = async (req, res) => {
     try {
         const { id } = req.params;
-        const updateData = { ...req.body };
 
-        if (updateData.status) {
+        // Autoriser uniquement ces champs
+        const allowedFields = [
+            "title",
+            "status",
+            "completed",
+            "priority",
+            "category"
+        ];
+
+        const updateData = {};
+
+        allowedFields.forEach(field => {
+            if (req.body[field] !== undefined) {
+                updateData[field] = req.body[field];
+            }
+        });
+
+        // Maintenir la cohérence entre status et completed
+        if (updateData.status !== undefined) {
             updateData.completed = updateData.status === "Done";
         } else if (typeof updateData.completed === "boolean") {
             updateData.status = updateData.completed ? "Done" : "To do";
+        }
+
+        if (updateData.title !== undefined) {
+            updateData.title = updateData.title.trim();
+
+            if (!updateData.title) {
+                return res.status(400).json({
+                    message: "Le titre ne peut pas être vide."
+                });
+            }
         }
 
         const todo = await Todo.findOneAndUpdate(
@@ -119,13 +167,17 @@ exports.updateTodo = async (req, res) => {
 
         if (!todo) {
             return res.status(404).json({
-                message: "Tâche non trouvée"
+                message: "Tâche non trouvée."
             });
         }
 
         res.json(todo);
     } catch (error) {
-        res.status(500).json({ message: "Erreur serveur" });
+        console.error(error);
+        res.status(400).json({
+            message: "Erreur lors de la modification.",
+            error: error.message
+        });
     }
 };
 
@@ -139,12 +191,13 @@ exports.deleteTodo = async (req, res) => {
 
         if (!todo) {
             return res.status(404).json({
-                message: "Tâche non trouvée"
+                message: "Tâche non trouvée."
             });
         }
 
-        res.json({ message: "Tâche supprimée" });
+        res.json({ message: "Tâche supprimée." });
     } catch (error) {
-        res.status(500).json({ message: "Erreur serveur" });
+        console.error(error);
+        res.status(500).json({ message: "Erreur serveur." });
     }
 };
