@@ -6,7 +6,6 @@ require("dotenv").config();
 
 const todoRoutes = require("./routes/todoRoutes.js");
 const authRoutes = require("./routes/authRoutes.js");
-/*const profileRoutes = require("./routes/profileRoutes.js");*/
 
 const app = express();
 
