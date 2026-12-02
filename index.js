@@ -7,6 +7,7 @@ require("dotenv").config();
 const todoRoutes = require("./routes/todoRoutes.js");
 const authRoutes = require("./routes/authRoutes.js");
 const profileRoutes = require("./routes/profileRoutes.js");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
 
@@ -23,6 +24,7 @@ mongoose.connect(process.env.MONGO_URI).then(() => console.log("MongoDB connecte
     app.use("/api/todos", todoRoutes)
     app.use("/api/auth", authRoutes)
     app.use("/api/profile", profileRoutes);
+    app.use("/api/dashboard", dashboardRoutes);
     app.listen(PORT,() => console.log("Serveur demarre sur le port ", PORT));
 
     //"email": "testolyu@example.com",
