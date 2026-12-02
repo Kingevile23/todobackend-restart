@@ -57,7 +57,7 @@ exports.deleteTodo = async (req, res) => {
 };*/
 
 
-const Todo = require("../models/todo.js");
+const Todo = require("../models/Todo");
 
 // Récupérer les tâches
 exports.getTodos = async (req, res) => {
