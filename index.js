@@ -6,7 +6,7 @@ require("dotenv").config();
 
 const todoRoutes = require("./routes/todoRoutes.js");
 const authRoutes = require("./routes/authRoutes.js");
-/*const profileRoutes = require("./routes/profileRoutes.js");*/
+const profileRoutes = require("./routes/profileRoutes.js");
 
 const app = express();
 
@@ -22,7 +22,7 @@ mongoose.connect(process.env.MONGO_URI).then(() => console.log("MongoDB connecte
     .catch(err => console.error("Erreur MongoDB:", err))
     app.use("/api/todos", todoRoutes)
     app.use("/api/auth", authRoutes)
-    /*app.use("/api/profile", profileRoutes);*/
+    app.use("/api/profile", profileRoutes);
     app.listen(PORT,() => console.log("Serveur demarre sur le port ", PORT));
 
     //"email": "testolyu@example.com",
