@@ -45,7 +45,12 @@ const todoSchema = new mongoose.Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User"
-    }
+    },
+
+    dueDate: {
+    type: Date,
+    default: null
+},
 
 });
 

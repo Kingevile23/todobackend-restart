@@ -91,7 +91,7 @@ exports.getTodos = async (req, res) => {
 // Ajouter une tâche
 exports.createTodo = async (req, res) => {
     try {
-        const { title, priority, category } = req.body;
+        const { title, priority, category, dueDate } = req.body;
 
         if (!title || !title.trim()) {
             return res.status(400).json({
@@ -105,7 +105,8 @@ exports.createTodo = async (req, res) => {
             status: "To do",
             completed: false,
             priority: priority || "Moyenne",
-            category: category || "Autres"
+            category: category || "Autres",
+            dueDate: dueDate || null
         });
 
         await todo.save();
@@ -131,7 +132,8 @@ exports.updateTodo = async (req, res) => {
             "status",
             "completed",
             "priority",
-            "category"
+            "category",
+            "dueDate"
         ];
 
         const updateData = {};
